@@ -50,7 +50,7 @@ attempts on a step, stop and ask. Close the tab you created before finishing.
      block before `About the job` (such as `People you can reach out to`). Copy verbatim: do not
      reformat, summarise, fix spelling or strip em dashes. Blank-line separation only.
    - No body found, or fewer than about 100 words: do not write a file; report it.
-   - Header fields: decide all three per the Header rules below. None may be `TBD`.
+   - Header fields: decide every field per the Header rules below. None may be `TBD`.
 5. **Write** `JDs/<Position>_<Company>_<Location>.md`. Words joined by underscores in the
    listing's capitalisation, no spaces, `/`, `|`, `,` or other characters unsafe in
    filenames. If the file exists, skip and report. Format:
@@ -61,6 +61,7 @@ attempts on a step, stop and ask. Close the tab you created before finishing.
    - Saved: <YYYY-MM-DD>
    - Channel: <channel>
    - Seniority: <stretch | match | step down>
+   - Clearance: <required | preferred | none>
    - CV: <Track>/Resumes/HTML/Dexter_Fernandes_CV_<Company>_<Role>.html
    - Source: https://www.linkedin.com/jobs/view/<id>/
 
@@ -70,7 +71,8 @@ attempts on a step, stop and ask. Close the tab you created before finishing.
    ```
 
 6. **Report** a table of `saved`, `skipped (duplicate | exists)` and `failed` jobs with
-   filenames. Reply text only; write no log file.
+   filenames and a Clearance column. Put `required` in bold so the user can skip those
+   jobs at a glance. Reply text only; write no log file.
 
 ## Header rules
 
@@ -84,6 +86,14 @@ so the user can still change any of them at its Step 4 gate.
   master CV shows (years, ownership, scope, a named domain it lacks), `step down` if the
   role is below it, otherwise `match`. Judge only against the master CV and its Known
   Gaps; one word.
+- **Clearance:** the user cannot apply to jobs that need a government security clearance.
+  Scan the whole body, including any "Security clearance" or "Eligibility" section.
+  `required` if the candidate must hold, or be eligible to obtain, a clearance or
+  vetting level (BPSS, SC, DV, CTC, NPPV, a US clearance, or "security vetting"),
+  including residency rules that exist only for clearance. `preferred` if clearance is
+  only desirable or advantageous. `none` otherwise. Export-control, right-to-work,
+  background-check and firearms-environment wording is not clearance: `none`. Still save
+  a `required` job; the field exists so the user can skip it.
 - **Track:** from the listing's first core responsibility. `CV` computer vision and
   perception ML; `Robotics` robotics software and autonomy; `SLAM` localisation and
   mapping; `LLM` LLMs and generative AI; `Software` general software engineering; `PLC`
