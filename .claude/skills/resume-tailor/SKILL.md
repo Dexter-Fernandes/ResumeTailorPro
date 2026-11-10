@@ -368,8 +368,8 @@ judgement checks in Step 11 stay with you.
 - Fill existing content slots only. `_1` and `_2` keep their own headings (PROFESSIONAL
   OVERVIEW for Summary, WORK EXPERIENCE for Relevant Experience), and their entry rows put
   the title before the company.
-- `_2` header has no location, and its links show `LinkedIn` and `GitHub` as text with the
-  full URL in `href`. Project rows likewise show `GitHub`.
+- `_2` header has no location. In `_1` and `_2`, links show `LinkedIn` and `GitHub` as text
+  with the full URL in `href`. Project rows likewise show `GitHub`.
 - Do not alter structure, CSS, classes, fonts, colours, margins or layout.
 - No columns, tables, text boxes, images, icons or background-layer text.
 - Preserve the template's DOM reading order, except that the Relevant Experience,
