@@ -14,7 +14,7 @@ Bristol, UK | +44 7436 007369 | dexterfernandes11@gmail.com | linkedin.com/in/de
 Computer Vision Engineer with 3+ years building and deploying real-time vision systems on edge hardware. Owned production pipelines end to end on NVIDIA DeepStream and OpenVINO for oil and gas and construction safety clients, from data curation and training through quantisation, deployment and on-site validation. MSc Robotics (Merit), University of Bristol.
 
 **B. Robotics / perception**
-Robotics and perception engineer with an MSc in Robotics (Merit) and 3+ years of commercial computer vision experience. Built LiDAR SLAM systems in C++17 and ROS2 on a Clearpath Husky, and shipped real-time multi-camera perception to industrial sites. Comfortable across sensor calibration, point cloud processing and deterministic real-time inference.
+Robotics and perception engineer with an MSc in Robotics (Merit) and 3+ years of commercial computer vision experience. Built LiDAR SLAM with real-time radiation mapping in ROS on a Clearpath Husky, and shipped real-time multi-camera perception to industrial sites. Comfortable across sensor calibration, point cloud processing and deterministic real-time inference.
 
 **C. ML engineering / applied science**
 Machine learning engineer with 3+ years delivering computer vision models into 24/7 production. Work spans detector training and adaptation in PyTorch, quantisation and pruning for edge targets, multivariate time-series classification over 91 sensor channels, and the experiment tracking and benchmarking that supports model selection. MSc Robotics (Merit).
@@ -184,14 +184,14 @@ Backend engineer with 3+ years shipping Python and C++ services in production. B
 ## EDUCATION
 
 ### University of Bristol -- MSc Robotics, Merit (09/2023 - 09/2024, Bristol, England)
-Dissertation: Radiological SLAM with LiDAR Odometry
-- Built real-time SLAM in C++17 and ROS2 Humble (rclcpp) on a Clearpath Husky, fusing Velodyne VLP-16 LiDAR, RealSense D435i depth and Symetrica VeriFinder gamma-ray detection for inspection mapping.
-- Benchmarked RTAB-Map, LIO-SAM and Cartographer across matched rosbag2 sequences under a single evaluation protocol to compare mapping and localisation behaviour.
-- Configured Ceres, g2o and GTSAM as solver backends and tuned RTAB-Map and ICP parameters across indoor high-detail and outdoor feature-scarce environments.
-- Calibrated LiDAR extrinsics to the robot base and resolved transform timing with tf2 across a PCL point cloud pipeline, validating sensor placement for coverage.
-- Ran the full SLAM and perception stack on an NVIDIA Jetson AGX Xavier under JetPack, working within the platform's compute and memory limits for on-robot operation.
-- Simulated 2D and 3D SLAM and Nav2 waypoint traversal for the Husky in Gazebo, testing survey routes before running them on the robot.
-- Ran the Husky in real industrial environments, navigating obstacles and locating radioactive sources in real time on the fused gamma-ray map.
+Dissertation: Radiological SLAM
+- Built a UGV for real-time radiological mapping on a Clearpath Husky, overlaying Symetrica VeriFinder gamma dose rates on LiDAR-only RTAB-Map SLAM from a Velodyne VLP-16.
+- Integrated VLP-16 LiDAR, RealSense D435i and VeriFinder in ROS2 Foxy inside an Ubuntu 20.04 Docker container, bridged to the Husky's ROS1 Melodic stack via ROS1 Noetic.
+- Wrote low-latency code handling VeriFinder API requests over USB-RNDIS for dose rate and count rate, publishing both as ROS topics for real-time radiation mapping.
+- Tuned 14 RTAB-Map ICP, odometry, loop closure and memory parameters for indoor high-detail and outdoor feature-scarce scenes, using scan-to-map point-to-plane ICP and g2o.
+- Split compute between a laptop running RTAB-Map and the Husky's NVIDIA Jetson AGX Xavier, which handled wheel odometry, IMU and joystick teleoperation over wired Ethernet.
+- Simulated 2D and 3D SLAM and waypoint navigation for the Husky in Gazebo on ROS2 Humble, building a ROS-Gazebo bridge, before running experiments on the real robot.
+- Ran 5 teleoperated field trials at Symetrica's office and warehouse, localising Cs-137 and Ba-133 sources on point cloud maps, including multiple sources and high background radiation.
 
 ### Visvesvaraya National Institute of Technology -- BTech Electrical and Electronics Engineering (07/2016 - 05/2020, Nagpur, India)
 - Foundation in signals, systems, embedded hardware and control, which later supported work in real-time AI, sensor systems and robotics software.
@@ -222,11 +222,11 @@ Dissertation: Radiological SLAM with LiDAR Odometry
 
 **Computer vision and deep learning:** object detection, image classification, Faster R-CNN, semantic and instance segmentation (Mask R-CNN, DeepLabv3+, U-Net, SegFormer), object tracking (ByteTrack, NvDCF, NvSORT), optical flow, anomaly detection, defect detection, data augmentation, convolutional neural networks (CNNs), YOLO (v5/v8/v10/v26), RT-DETR, EfficientDet, EfficientViT, Grounding DINO, MobileSAM, Depth Anything v2, PyTorch, TensorFlow, Keras, OpenCV, scikit-image, torchvision, Pillow, NumPy, HuggingFace
 
-**Edge inference and optimisation:** TensorRT (custom plugins, dynamic batching), OpenVINO, ONNX, quantisation-aware training, post-training quantisation, FP16/INT8, structured pruning, layer fusion, latency and throughput profiling, VRAM profiling, NVIDIA NPP, Nsight Systems (nsys), Intel VTune, Intel Movidius Myriad VPU, Intel Core i7 industrial edge (VTC7252-7C4IP), NVIDIA Jetson AGX Xavier, JetPack
+**Edge inference and optimisation:** TensorRT (custom plugins, dynamic batching), OpenVINO, ONNX, quantisation-aware training, post-training quantisation, FP16/INT8, structured pruning, layer fusion, latency and throughput profiling, VRAM profiling, NVIDIA NPP, Nsight Systems (nsys), Intel VTune, Intel Movidius Myriad VPU, Intel Core i7 industrial edge (VTC7252-7C4IP), NVIDIA Jetson AGX Xavier
 
 **Video pipelines:** NVIDIA DeepStream 6.x/9.0, GStreamer, FFmpeg, libavcodec, RTSP, nvinfer, nvstreammux, nvtracker, nvdsosd, NvDCF, NvSORT, ByteTrack, multi-stream video analytics, multi-camera synchronisation, multi-target multi-camera (MTMC) tracking, homography calibration, ground-plane projection, union-find clustering, ISP and camera tuning (RGB and IR)
 
-**Robotics and SLAM:** ROS2 (Robot Operating System 2) Humble and Jazzy, rclcpp, rclpy, tf2, rosbag2, Gazebo Harmonic, RTAB-Map, LIO-SAM, Cartographer, GLIM, Nav2, LiDAR SLAM, pose graph optimisation, ICP (Iterative Closest Point), scan matching, LiDAR extrinsics calibration, sensor fusion, PCL (Point Cloud Library), Open3D, Eigen, Ceres, g2o, GTSAM, robot_localization, EKF
+**Robotics and SLAM:** ROS2 (Robot Operating System 2) Humble, Jazzy and Foxy, ROS1 Noetic and Melodic, ROS1-ROS2 bridging, rclcpp, rclpy, tf2, rosbag2, Gazebo Harmonic, RTAB-Map, LIO-SAM, Cartographer, GLIM, Nav2, LiDAR SLAM, pose graph optimisation, ICP (Iterative Closest Point), scan matching, sensor fusion, PCL (Point Cloud Library), Open3D, Eigen, g2o, robot_localization, EKF
 
 **LLMs and retrieval:** RAG pipelines, dense and hybrid retrieval, FAISS, ChromaDB, BM25, cross-encoder reranking, reciprocal rank fusion, LangChain, LangGraph, LangSmith, LLM-as-judge, hallucination detection, embedding model evaluation, Ollama, structured outputs, Pydantic, MCP, fine-tuning, LoRA
 
