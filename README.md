@@ -15,7 +15,8 @@ hook in `.claude/settings.json`. Codex does every step itself.
 
 - `Dexter_Fernandes_Master_CV.md` -- the single master resume, shared by every track.
 - `Dexter_Fernandes_Resume_template_1.html` -- the default output template;
-  `Dexter_Fernandes_Resume_template_0.html` is used when the invocation asks for template 0.
+  `Dexter_Fernandes_Resume_template_0.html` is used when the invocation asks for template 0,
+  and the short (1 to 1.25 pages) `Dexter_Fernandes_Resume_template_2.html` for template 2.
 - `CV/`, `Robotics/`, `LLM/`, `SLAM/`, `Software/`, `PLC/` -- one directory per track.
   Run the workflow from the repo root; it picks the track and writes the CV to
   `<Track>/Resumes/HTML/`.
@@ -63,11 +64,11 @@ fonts are missing they are fetched automatically; `./html2pdf.sh --refresh-fonts
 them.
 
 Each PDF is checked after rendering, and problems are flagged with `!` on its line:
-a resume that is not two pages, Type 3 fonts or Archivo missing, and too little extractable
+a resume that is not two pages (over 1.25 for template 2), Type 3 fonts or Archivo missing, and too little extractable
 text for an ATS. Warnings do not change the exit status; a failed render does.
 
 The script only counts pages, so still open the PDF and check for stranded headings or a
-single orphaned bullet on page 2.
+single orphaned bullet on the last page.
 
 ## Keeping the master CV current
 

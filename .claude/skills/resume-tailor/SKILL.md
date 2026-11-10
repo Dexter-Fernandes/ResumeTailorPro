@@ -1,7 +1,7 @@
 ---
 name: resume-tailor
 description: Tailor Dexter Fernandes' CV to a specific job listing and draft a matching cover letter, using a gated 12-step ATS-first workflow. Use whenever a job listing, job description or job advert is supplied, or when asked to tailor, optimise, rewrite or target a CV or resume for a computer vision, robotics, perception, SLAM, edge ML or AI engineering role.
-argument-hint: "[fast mode | ultrafast mode] [template 0] <job listing>"
+argument-hint: "[fast mode | ultrafast mode] [template 0 | template 2] <job listing>"
 model: opus
 effort: high
 allowed-tools: Read, Glob, Grep, Edit(/JDs/**), Edit(/*/Resumes/HTML/**), Edit(/*/Cover Letters/HTML/**), Bash(python3:*), Agent(cv-html-builder), Skill(anthropic-skills:humanizer)
@@ -36,8 +36,9 @@ track directory, `<Track>`, which you choose at Step 1: `CV/`, `Robotics/`, `LLM
 | `Dexter_Fernandes_Master_CV.md` | Single source of truth for every track. Read at Step 2 |
 | `Dexter_Fernandes_Resume_template_0.html` | CV format when the invocation asks for template 0. Read at Step 2 instead of `_1` |
 | `Dexter_Fernandes_Resume_template_1.html` | Default CV format. Read at Step 2 |
+| `Dexter_Fernandes_Resume_template_2.html` | Short CV format (1 to 1.25 pages) when the invocation asks for template 2. Read at Step 2 instead of `_1` |
 | `Dexter_Fernandes_Cover_Letter_template_0.html` | Cover letter format when the CV used `_0`. Read at Step 12 instead of `_1` |
-| `Dexter_Fernandes_Cover_Letter_template_1.html` | Cover letter format when the CV used `_1`. Read at Step 12 |
+| `Dexter_Fernandes_Cover_Letter_template_1.html` | Cover letter format when the CV used `_1` or `_2`. Read at Step 12 |
 | `JDs/<Position>_<Company>_<Location>.md` | The job listing. Saved at Step 1 |
 | `<Track>/Resumes/HTML/Dexter_Fernandes_CV_<Company>_<Role>.html` | The tailored CV. Created at Step 10 |
 | `<Track>/Cover Letters/HTML/Dexter_Fernandes_Cover_Letter_<Company>_<Role>.html` | The cover letter. Created at Step 12, only if run and approved |
@@ -67,7 +68,8 @@ only from the master CV. Do not go looking for a separate profile file.
   to every CV section and to the cover letter.
 - UK English, except where mirroring a listing's spelling improves keyword matching.
 - Target a well-structured two-page UK CV. One page is acceptable only for a fresh
-  graduate with minimal experience. Do not pad, do not remove strong evidence to hit a
+  graduate with minimal experience, or when the invocation asks for template 2, which runs
+  1 to 1.25 pages by design. Do not pad, do not remove strong evidence to hit a
   length, do not change template styling to force a fit.
 - Optimise for recruiter readability and searchability. Keywords used naturally, never
   stuffed.
@@ -112,8 +114,8 @@ mode.
 | | Plan (default) | Fast | Ultrafast |
 |---|---|---|---|
 | Requested | Nothing, or "step mode" | "fast mode" with the listing | "ultrafast mode" with the listing |
-| CV template | `_1`, or `_0` if the invocation asks for template 0 | Same | Same |
-| Cover letter template | Same number as the CV template | Same | Same |
+| CV template | `_1`, or `_0` or `_2` if the invocation asks for template 0 or 2 | Same | Same |
+| Cover letter template | Same number as the CV template; `_1` for `_2` | Same | Same |
 | Missing Step 1 inputs | Ask | Defaults | Defaults |
 | Step 3 follow-up question | Ask if needed | Ask if needed | Omit |
 | Step 4 gate | Stop | Stop | Show briefly, report any sponsorship flag, proceed |
@@ -201,7 +203,7 @@ sponsorship constraint before any drafting begins.
 ## Step 2/12 -- Master Resume Intake
 
 Read the shared `Dexter_Fernandes_Master_CV.md` and the selected template
-(`Dexter_Fernandes_Resume_template_1.html`, or `_0.html` if asked for), both from the repo root. Never take either from
+(`Dexter_Fernandes_Resume_template_1.html`, or `_0.html` or `_2.html` if asked for), both from the repo root. Never take either from
 anywhere else, and never fall back to a copy found
 elsewhere in the repo. The master CV rarely changes, so do not list the roles,
 education or projects found. Report in one line: `Master CV and template read`, plus
@@ -243,8 +245,9 @@ Cover:
   Additional Experience and Certifications keep their template positions.
 - **Compress or cut.** Weak-fit content to shorten, reduce to one line, or remove.
   Include an explicit GrowthStage and Taco Bell inclusion recommendation for this role.
-  Under template `_1`, state that Additional Experience and Certifications are dropped:
-  `_1` has no slot for them.
+  Under template `_1` or `_2`, state that Additional Experience and Certifications are
+  dropped: neither has a slot for them. Under `_2`, also name the roles and projects cut or
+  reduced to fit 1.25 pages.
 - **Seniority framing.** Senior: ownership, technical decisions, scope, strategic
   influence. Mid-level: execution depth, technical breadth, outcomes. Stretch:
   transferable methods and learning velocity without overselling.
@@ -341,7 +344,7 @@ Step 10 places it unchanged.
   left out.
 - Other sections show their content only.
 - End with the approximate word count against the 900 to 1,050 target (800 to 950 for
-  `_1`).
+  `_1`, 470 to 640 for `_2`).
 
 ## Step 10/12 -- HTML Assembly
 
@@ -362,9 +365,11 @@ judgement checks in Step 11 stay with you.
 - Use the company and role from the listing in the filename, underscore-separated, no
   spaces, for example `CV/Resumes/HTML/Dexter_Fernandes_CV_Acme_Robotics_Senior_CV_Engineer.html`.
 - If a file of that name already exists, say so and ask before overwriting.
-- Fill existing content slots only. `_1` keeps its own headings (PROFESSIONAL OVERVIEW for
-  Summary, WORK EXPERIENCE for Relevant Experience), and its entry rows put the title before
-  the company.
+- Fill existing content slots only. `_1` and `_2` keep their own headings (PROFESSIONAL
+  OVERVIEW for Summary, WORK EXPERIENCE for Relevant Experience), and their entry rows put
+  the title before the company.
+- `_2` header has no location, and its links show `LinkedIn` and `GitHub` as text with the
+  full URL in `href`. Project rows likewise show `GitHub`.
 - Do not alter structure, CSS, classes, fonts, colours, margins or layout.
 - No columns, tables, text boxes, images, icons or background-layer text.
 - Preserve the template's DOM reading order, except that the Relevant Experience,
@@ -397,12 +402,15 @@ approved text. In ultrafast, decide the cuts or restorations yourself and edit t
 directly.
 
 Target 900 to 1,050 words for two pages, or 800 to 950 for `_1`, whose larger type holds
-less. `guard.py audit` reports the right target for the file. Over budget, remove lower-value content:
+less, or 470 to 640 for `_2`, which may run to 1.25 pages but no more. `guard.py audit` reports the right target for the file. Over budget, remove lower-value content:
 trim roles from 8 bullets toward 6 before cutting anything else, and tighten wording.
+Under `_2`, go further: fewer bullets per role, and the weakest roles and projects reduced
+to one line or removed.
 Substantially under, restore unused relevant evidence up to the 8-bullet cap, but never
 pad. The 8-bullet cap outranks the word target; never exceed it to fill space. Flag to the user
 that page count is unverified and the HTML should be opened in a browser and printed to
-PDF to confirm two pages and check for stranded headings or an orphaned bullet on page 2.
+PDF to confirm two pages (no more than 1.25 for `_2`) and check for stranded headings or an orphaned
+bullet on the last page.
 
 ## Step 11/12 -- HTML Audit
 
@@ -474,7 +482,7 @@ Where the skill is not available (Codex), apply the Banned language rules yourse
 user approves or adjusts it.
 
 **4. Assembly.** Populate the shared `Dexter_Fernandes_Cover_Letter_template_1.html`, or
-`_0.html` if the CV used template `_0` (see Modes), and save it to `<Track>/Cover Letters/HTML/Dexter_Fernandes_Cover_Letter_<Company>_<Role>.html`,
+`_0.html` if the CV used template `_0` (see Modes; `_2` uses `_1`), and save it to `<Track>/Cover Letters/HTML/Dexter_Fernandes_Cover_Letter_<Company>_<Role>.html`,
 using the same company and role strings as the CV. If that file exists, ask before
 overwriting. Fill the existing slots only; repeat the paragraph slot, one `<p>` per
 paragraph. Delete the optional parent-company span if the listing names none. The date

@@ -272,11 +272,38 @@ render() {
 }
 
 # Post-render checks. Prints one "; "-joined line of problems, or nothing.
+# How full page 2 is, as a whole percentage of its text area: the lowest text
+# block's bottom edge, less the top margin, over the page height less both
+# margins. 36pt is template _2's 0.5in @page margin. Prints nothing without
+# pdftotext.
+page2_fill() {
+  command -v pdftotext >/dev/null 2>&1 || return 0
+  local height
+  height="$(pdfinfo -f 2 -l 2 "$1" 2>/dev/null | awk '/^Page +2 size:/ { print $6 }')"
+  pdftotext -f 2 -l 2 -bbox-layout "$1" - 2>/dev/null |
+    awk -v h="$height" -v m=36 '
+      /<block / { match($0, /yMax="[0-9.]+"/); y = substr($0, RSTART + 6, RLENGTH - 7) + 0; if (y > max) max = y }
+      END { if (h > 0) printf "%d", (max > m ? (max - m) * 100 / (h - 2 * m) : 0) }'
+}
+
 check_pdf() {
   local pdf="$1" section="$2" pages="$3" src="$4" fonts txt chars issues=()
 
-  if [[ "$section" == */Resumes && -n "$pages" && "$pages" != "2" ]]; then
-    issues+=("expected 2 pages")
+  if [[ "$section" == */Resumes && -n "$pages" ]]; then
+    # Template _2 marks itself 1 to 1.25 pages; every other resume template is two.
+    if grep -q 'name="cv-pages" content="1.25"' -- "$src"; then
+      if (( pages > 2 )); then
+        issues+=("expected at most 1.25 pages")
+      elif (( pages == 2 )); then
+        local fill
+        fill="$(page2_fill "$pdf")"
+        if [[ -n "$fill" ]] && (( fill > 25 )); then
+          issues+=("page 2 is ${fill}% full, limit 25%")
+        fi
+      fi
+    elif [[ "$pages" != "2" ]]; then
+      issues+=("expected 2 pages")
+    fi
   fi
   if [[ "$section" == */"Cover Letters" && -n "$pages" && "$pages" != "1" ]]; then
     issues+=("expected 1 page")

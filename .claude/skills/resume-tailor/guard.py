@@ -21,10 +21,14 @@ PLACEHOLDERS = ["Full Name", "Target Job Title", "Company Name", "Job Title", "J
 LETTER_PLACEHOLDERS = ["Company Name", "Job Title", "Parent Company", "City, Region",
                        "DD Month YYYY", "Salutation", "Paragraph text"]
 # Two-page word budgets. Template _1 (EB Garamond, 11pt) holds ~100 fewer words than _0.
-TARGETS = {"cv": "900 to 1,050", "cv1": "800 to 950", "letter": "250 to 450"}
+# Template _2 runs 1 to 1.25 pages, marked by its cv-pages meta.
+TARGETS = {"cv": "900 to 1,050", "cv1": "800 to 950", "cv2": "470 to 640", "letter": "250 to 450"}
+SHORT = 'name="cv-pages" content="1.25"'
 
 
 def target(kind, text):
+    if kind == "cv" and SHORT in text:
+        return TARGETS["cv2"]
     return TARGETS["cv1" if kind == "cv" and "EB+Garamond" in text else kind]
 
 
@@ -142,6 +146,7 @@ def selftest():
         assert audit(tpl.read_text(encoding="utf-8"))[0], f"{tpl.name}: placeholders not caught"
     assert target("cv", (ROOT / "Dexter_Fernandes_Resume_template_1.html").read_text()) == TARGETS["cv1"]
     assert target("cv", (ROOT / "Dexter_Fernandes_Resume_template_0.html").read_text()) == TARGETS["cv"]
+    assert target("cv", (ROOT / "Dexter_Fernandes_Resume_template_2.html").read_text()) == TARGETS["cv2"]
     assert pre(ev(ROOT / "JDs" / "x.md")) is None
     agent = {"tool_input": {"subagent_type": BUILDER}, "transcript_path": t.name}
     assert pre(agent) is None
