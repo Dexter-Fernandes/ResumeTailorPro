@@ -4,7 +4,7 @@ description: Tailor Dexter Fernandes' CV to a specific job listing and draft a m
 argument-hint: "[fast mode | ultrafast mode] [template 0 | template 2] <job listing>"
 model: opus
 effort: high
-allowed-tools: Read, Glob, Grep, Edit(/JDs/**), Edit(/*/Resumes/HTML/**), Edit(/*/Cover Letters/HTML/**), Bash(python3:*), Agent(cv-html-builder), Skill(anthropic-skills:humanizer)
+allowed-tools: Read, Glob, Grep, Edit(/JDs/**), Edit(/*/Resumes/HTML/**), Edit(/*/Cover Letters/HTML/**), Bash(python3:*), Agent(cv-html-builder), Skill(ste80-humanizer), Skill(anthropic-skills:humanizer)
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|MultiEdit"
@@ -245,9 +245,11 @@ Cover:
   Additional Experience and Certifications keep their template positions.
 - **Compress or cut.** Weak-fit content to shorten, reduce to one line, or remove.
   Include an explicit GrowthStage and Taco Bell inclusion recommendation for this role.
-  Under template `_1` or `_2`, state that Additional Experience and Certifications are
-  dropped: neither has a slot for them. Under `_2`, also name the roles and projects cut or
-  reduced to fit 1.25 pages.
+  Under template `_1`, Additional Experience is a required section (keep at least one
+  entry in it) and Certifications are dropped (`_1` has no slot for them). Under
+  template `_2`, state that Additional Experience and Certifications are dropped (`_2`
+  has no slot for them), and also name the roles and projects cut or reduced to fit 1.25
+  pages.
 - **Seniority framing.** Senior: ownership, technical decisions, scope, strategic
   influence. Mid-level: execution depth, technical breadth, outcomes. Stretch:
   transferable methods and learning velocity without overselling.
@@ -333,8 +335,9 @@ Step 10 places it unchanged.
 - Sections in the HTML's order: Header (the listing's job title, verbatim from Step 1, in
   the target title slot; name and contact details from the master CV),
   Summary, then Relevant Experience, Projects and Education in the approved Step 4
-  section order, then Skills, and Additional Experience and Certifications and Awards if
-  kept.
+  section order, then Additional Experience and Skills under `_1` (or Skills, then
+  Additional Experience and Certifications and Awards if kept, under `_0`; Skills only
+  under `_2`).
 - Entries in the Step 6 to 8 formats. Mark the bold set as `**term**` exactly where it
   will be bolded, following the Bold emphasis rules.
 - Under each of Relevant Experience, Projects and Education, end with an `Excluded:`
@@ -345,6 +348,15 @@ Step 10 places it unchanged.
 - Other sections show their content only.
 - End with the approximate word count against the 900 to 1,050 target (800 to 950 for
   `_1`, 470 to 640 for `_2`).
+- **Humanise (CV prose).** Before presenting the preview (or passing it to Step 10 in
+  ultrafast), apply `ste80-humanizer` in **Light mode** (Pass 1 AI tells plus fixing
+  bloated sentences over ~30 words) to Summary, Experience, Projects, Education and
+  Additional Experience only -- skip Header and Skills. Keep CV bullet fragments (dropped
+  subject), ASMMBO structure, deliberate semicolons, exact metrics/tools/dates and the
+  approved `**term**` bold set (do not let §19 strip keyword bolding or Pass 2 split
+  concise bullets into choppy sentences). Reject any change that adds, drops or alters a fact,
+  and re-check against UK English, Banned language and no em dashes. Where
+  `ste80-humanizer` is unavailable, apply the Banned language rules yourself.
 
 ## Step 10/12 -- HTML Assembly
 
@@ -477,12 +489,13 @@ Channel: ATS portal, clear and slightly formal. Referral, emphasise credible fit
 trajectory so the recommendation is easy to defend. Warm introduction or direct email,
 concise, specific and conversational.
 
-**2. Humanise.** Apply an available humaniser skill (`ste80-humanizer` in Antigravity, or
-`humanizer` in Claude Code) to the draft. It edits style only: reject any change that adds,
-drops or alters a fact. Then re-check the result against the global rules: every claim
-traces to the master CV or an in-session addition, company facts to the listing, user or
-research, UK English, no banned language, no em dashes. Where no humaniser skill is
-available (Codex), apply the Banned language rules yourself.
+**2. Humanise.** Apply an available humaniser skill (`ste80-humanizer` in **Light mode**
+in Antigravity so paragraph flow stays natural, or `humanizer` in Claude Code) to the
+draft. It edits style only: reject any change that adds, drops or alters a fact. Then
+re-check the result against the global rules: every claim traces to the master CV or an
+in-session addition, company facts to the listing, user or research, UK English, no
+banned language, no em dashes. Where no humaniser skill is available (Codex), apply the
+Banned language rules yourself.
 
 **3. Approval gate.** Show the full letter in the reply and stop. Write nothing until the
 user approves or adjusts it.

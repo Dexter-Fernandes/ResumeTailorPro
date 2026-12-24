@@ -201,11 +201,10 @@ Dissertation: Radiological SLAM
 ## ADDITIONAL EXPERIENCE
 
 ### GrowthStage -- Technical Assessor, Computer Vision and Software Engineering (05/2026 - Present, Remote)
-- Assesses candidate technical depth across perception, SLAM and deployment using hands-on robotics and computer vision knowledge.
-- Writes and calibrates evaluation rubrics for robotics engineering candidates.
+- Assess robotics, computer vision and software candidates on perception, SLAM, deployment, systems-level thinking and production readiness; write and calibrate technical evaluation rubrics.
 
 ### Taco Bell -- Service Champion / Team Trainer (09/2024 - Present, Bristol, England)
-- Progressed to Team Trainer in a customer-facing environment, onboarding new staff and handling escalations.
+- Onboard, coach and sign off new staff on station procedures and standards; coordinate the team during peak shifts and resolve customer escalations.
 
 ---
 

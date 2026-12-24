@@ -42,10 +42,15 @@ table wins.
 
 ![What each resume-tailor mode accepts, stage by stage](resume-tailor-modes.svg)
 
+Before Step 10 assembly, the CV prose (Summary, Experience, Projects, Education and
+Additional Experience) is passed through `ste80-humanizer` in Light mode when available,
+preserving facts, bullet structure and the approved bold keyword set (falling back to the
+built-in Banned language rules where unavailable).
+
 Step 12, the cover letter, is optional and runs only when asked. The draft is passed
-through an available humaniser skill (`ste80-humanizer` in Antigravity, `humanizer` in
-Claude Code, or the built-in Banned language rules in Codex) and shown for approval; once
-approved it is saved to the track's `Cover Letters/HTML/` from
+through an available humaniser skill (`ste80-humanizer` in Light mode in Antigravity,
+`humanizer` in Claude Code, or the built-in Banned language rules in Codex) and shown for
+approval; once approved it is saved to the track's `Cover Letters/HTML/` from
 `Dexter_Fernandes_Cover_Letter_template_1.html`, or `_0` when the CV used template `_0`,
 and audited.
 
