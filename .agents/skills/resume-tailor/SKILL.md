@@ -10,12 +10,12 @@ hooks:
     - matcher: "Edit|Write|MultiEdit"
       hooks:
         - type: command
-          command: python3 "$(git rev-parse --show-toplevel)/.claude/skills/resume-tailor/guard.py" pre
+          command: python3 "$(git rev-parse --show-toplevel)/.agents/skills/resume-tailor/guard.py" pre
   PostToolUse:
     - matcher: "Edit|Write|MultiEdit"
       hooks:
         - type: command
-          command: python3 "$(git rev-parse --show-toplevel)/.claude/skills/resume-tailor/guard.py" post
+          command: python3 "$(git rev-parse --show-toplevel)/.agents/skills/resume-tailor/guard.py" post
 ---
 
 # ResumeTailor Pro
@@ -42,8 +42,8 @@ track directory, `<Track>`, which you choose at Step 1: `CV/`, `Robotics/`, `LLM
 | `JDs/<Position>_<Company>_<Location>.md` | The job listing. Saved at Step 1 |
 | `<Track>/Resumes/HTML/Dexter_Fernandes_CV_<Company>_<Role>.html` | The tailored CV. Created at Step 10 |
 | `<Track>/Cover Letters/HTML/Dexter_Fernandes_Cover_Letter_<Company>_<Role>.html` | The cover letter. Created at Step 12, only if run and approved |
-| `.claude/skills/resume-tailor/guard.py` | Claude Code hooks, and the `audit FILE` check used at Steps 10 to 12 |
-| `.claude/agents/cv-html-builder.md` | Claude Code only. The Step 10 assembly agent |
+| `.agents/skills/resume-tailor/guard.py` | Antigravity (`.agents/hooks.json`) and Claude Code hooks, and the `audit FILE` check used at Steps 10 to 12 |
+| `.agents/agents/cv-html-builder.md` | The Step 10 HTML assembly subagent (registered via `define_subagent` in Antigravity, loaded via `.claude/agents/` symlink in Claude Code) |
 
 Never ask the user to upload these. If the master CV or the selected CV template is missing,
 unreadable, truncated or malformed, identify the problem at Step 2 and stop; check the
@@ -99,8 +99,8 @@ only from the master CV. Do not go looking for a separate profile file.
   experience bullet that is not in the master CV, confirm with them, then add it to
   `Dexter_Fernandes_Master_CV.md` under the matching role, worded as supplied. Never
   PLC or industrial-automation content. Once the strategy is approved the master CV is
-  frozen: later facts stay in-session factual additions. In Claude Code, `guard.py`
-  enforces this and blocks all template edits.
+  frozen: later facts stay in-session factual additions. In Antigravity (`.agents/hooks.json`)
+  and Claude Code, `guard.py` enforces this and blocks all template edits during tailoring.
 - If the audit fails, correct the HTML and repeat the audit. If an issue cannot be
   resolved, explain it and do not report DONE.
 
@@ -353,14 +353,19 @@ Populate the selected template with the approved Assembled preview. Save to
 the track chosen at Step 1. Apart from the Step 1 listing and the optional Step 12 cover
 letter, this is the only file the workflow writes.
 
-**Delegation.** In Claude Code, check the output filename is free (ask before
-overwriting), then dispatch the `cv-html-builder` agent with: the template filename, the absolute output path,
-the approved Assembled preview without its `Excluded:` lists and word count, the approved
-bold set, and the roles the strategy compressed. The preview carries the section order
-and bold placements. It assembles
-the file and runs the mechanical checks; it never changes wording. Where that agent is
-not available (Codex), do Steps 10 and 11 yourself. Either way, length control and the
-judgement checks in Step 11 stay with you.
+**Delegation.** Check the output filename is free (ask before overwriting), then dispatch
+the `cv-html-builder` subagent with: the template filename, the absolute output path, the
+approved Assembled preview without its `Excluded:` lists and word count, the approved bold
+set, and the roles the strategy compressed. The preview carries the section order and bold
+placements. It assembles the file and runs the mechanical checks; it never changes wording.
+- **Antigravity:** read `.agents/agents/cv-html-builder.md`, register it with
+  `define_subagent` (`Name: "cv-html-builder"`, `EnableWriteTools: true`, body as
+  `SystemPrompt`), and invoke it with `invoke_subagent` (`TypeName: "cv-html-builder"`,
+  `Role: "CV HTML Builder"`, `Model: "flash"`).
+- **Claude Code:** dispatch `Agent(cv-html-builder)` directly (loaded via
+  `.claude/agents/cv-html-builder.md`).
+- **Codex** (or where subagent dispatch is not available): do Steps 10 and 11 yourself.
+Either way, length control and the judgement checks in Step 11 stay with you.
 
 - Use the company and role from the listing in the filename, underscore-separated, no
   spaces, for example `CV/Resumes/HTML/Dexter_Fernandes_CV_Acme_Robotics_Senior_CV_Engineer.html`.
@@ -393,7 +398,7 @@ judgement checks in Step 11 stay with you.
 advisory one. Count the CV's words (this also runs the mechanical audit):
 
 ```bash
-python3 "$(git rev-parse --show-toplevel)/.claude/skills/resume-tailor/guard.py" audit <Track>/Resumes/HTML/<filename>.html
+python3 "$(git rev-parse --show-toplevel)/.agents/skills/resume-tailor/guard.py" audit <Track>/Resumes/HTML/<filename>.html
 ```
 
 In plan and fast, cuts and restorations are made in the text before the Assembled
@@ -472,11 +477,12 @@ Channel: ATS portal, clear and slightly formal. Referral, emphasise credible fit
 trajectory so the recommendation is easy to defend. Warm introduction or direct email,
 concise, specific and conversational.
 
-**2. Humanise.** Invoke the `humanizer` skill on the draft. It edits style only: reject
-any change that adds, drops or alters a fact. Then re-check the result against the
-global rules: every claim traces to the master CV or an in-session addition, company
-facts to the listing, user or research, UK English, no banned language, no em dashes.
-Where the skill is not available (Codex), apply the Banned language rules yourself.
+**2. Humanise.** Apply an available humaniser skill (`ste80-humanizer` in Antigravity, or
+`humanizer` in Claude Code) to the draft. It edits style only: reject any change that adds,
+drops or alters a fact. Then re-check the result against the global rules: every claim
+traces to the master CV or an in-session addition, company facts to the listing, user or
+research, UK English, no banned language, no em dashes. Where no humaniser skill is
+available (Codex), apply the Banned language rules yourself.
 
 **3. Approval gate.** Show the full letter in the reply and stop. Write nothing until the
 user approves or adjusts it.
@@ -492,7 +498,7 @@ entities escaped.
 **5. Cover letter audit.** Run:
 
 ```bash
-python3 "$(git rev-parse --show-toplevel)/.claude/skills/resume-tailor/guard.py" audit "<Track>/Cover Letters/HTML/<filename>.html"
+python3 "$(git rev-parse --show-toplevel)/.agents/skills/resume-tailor/guard.py" audit "<Track>/Cover Letters/HTML/<filename>.html"
 ```
 
 It checks em dashes, leftover placeholders, tag balance, list markup, numbered paragraphs and word

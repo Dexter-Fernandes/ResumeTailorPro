@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$(git rev-parse --show-toplevel)/.claude/skills/resume-tailor/guard.py\" pre"
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/skills/resume-tailor/guard.py\" pre"
           }
         ]
       }

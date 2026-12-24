@@ -1,6 +1,6 @@
 ---
 name: jd-fetch
-description: Fetch job listings from LinkedIn (the saved-jobs tracker, or a single job URL) with Claude in Chrome and save each as a JD file in JDs/ for the resume-tailor skill. Use when asked to pull, fetch, scrape or save job descriptions from LinkedIn.
+description: Fetch job listings from LinkedIn (the saved-jobs tracker, or a single job URL) using browser automation (Antigravity browser tools or Claude in Chrome) and save each as a JD file in JDs/ for the resume-tailor skill. Use when asked to pull, fetch, scrape or save job descriptions from LinkedIn.
 argument-hint: "[tracker or job URL, default https://www.linkedin.com/jobs-tracker/?stage=saved]"
 allowed-tools: Read, Glob, Grep, Write(/JDs/**), mcp__claude-in-chrome__*
 ---
@@ -12,11 +12,16 @@ Single agent, one browser tab, one job at a time. Never spawn subagents. Write o
 
 ## Browser setup
 
-Load the Chrome tools in one ToolSearch call (`tabs_context_mcp`, `tabs_create_mcp`,
-`tabs_close_mcp`, `navigate`, `find`, `get_page_text`, `computer`). Call
-`tabs_context_mcp` first and work in a new tab; never reuse the user's tabs. If the
-extension is not connected or a site is refused, say so and stop. After 2 to 3 failed
-attempts on a step, stop and ask. Close the tab you created before finishing.
+Work in a new tab; never reuse the user's tabs. Close the tab you created before
+finishing. After 2 to 3 failed attempts on a step, stop and ask.
+
+- **Antigravity:** use the active browser tools when available. If no browser tools are
+  connected in this session, tell the user to enable `/browser` (or attach browser tools)
+  and stop.
+- **Claude Code:** load the Chrome tools in one ToolSearch call (`tabs_context_mcp`,
+  `tabs_create_mcp`, `tabs_close_mcp`, `navigate`, `find`, `get_page_text`, `computer`).
+  Call `tabs_context_mcp` first. If the extension is not connected or a site is refused,
+  say so and stop.
 
 ## Steps
 

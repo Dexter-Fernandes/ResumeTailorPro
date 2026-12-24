@@ -1,15 +1,18 @@
 # Setup
 
-Claude Code and Codex are interchangeable here. `AGENTS.md` holds the standing rules;
-`CLAUDE.md` is a symlink to it, so both tools read the same file. The `resume-tailor` skill
-is written for Claude Code and lives in `.claude/skills/`; `.agents/skills/resume-tailor`
-is a symlink to it so Codex finds it too. Codex ignores the Claude-only parts (tool
-pre-approval, the `guard.py` hooks). Edit the real files, not the symlinks.
+Antigravity is the primary harness here, with continuing support for Claude Code and Codex.
+`GEMINI.md` holds the standing rules; `AGENTS.md` and `CLAUDE.md` are symlinks to it, so
+every tool reads the same file. The canonical skills (`resume-tailor`, `jd-fetch`) live in
+`.agents/skills/` and are symlinked into `.claude/skills/` for Claude Code. Codex reads
+`.agents/skills/` directly and ignores the Antigravity and Claude-only parts (hooks,
+subagent dispatch, tool pre-approval). Edit the real files, not the symlinks.
 
-In Claude Code, Steps 1 to 9 run on Opus at high effort (`model`/`effort` in the skill
-header). Step 10 assembly goes to the `cv-html-builder` agent on Sonnet at medium effort
-(`.claude/agents/cv-html-builder.md`), which only the skill may dispatch, enforced by a
-hook in `.claude/settings.json`. Codex does every step itself.
+Lifecycle guards live in `.agents/hooks.json` (Antigravity) and in `SKILL.md` frontmatter +
+`.claude/settings.json` (Claude Code); all invoke `.agents/skills/resume-tailor/guard.py`.
+The Step 10 HTML builder spec lives in `.agents/agents/cv-html-builder.md` (symlinked into
+`.claude/agents/`): Antigravity registers it with `define_subagent` and dispatches it on
+`flash` via `invoke_subagent`, Claude Code runs Steps 1 to 9 on Opus at high effort and
+dispatches `cv-html-builder` on Sonnet at medium effort, and Codex does every step itself.
 
 ## Layout
 
@@ -25,6 +28,7 @@ hook in `.claude/settings.json`. Codex does every step itself.
 ## Running an application
 
 ```
+<paste the job listing>                  # Antigravity (auto-activates resume-tailor)
 /resume-tailor <paste the job listing>   # Claude Code
 $resume-tailor <paste the job listing>   # Codex
 ```
@@ -32,16 +36,18 @@ $resume-tailor <paste the job listing>   # Codex
 or just paste a listing and ask for a tailored CV. Every route runs the same skill.
 
 Modes (plan, fast, ultrafast; "step mode" is an alias for plan) are defined in the Modes
-table in `.claude/skills/resume-tailor/SKILL.md`. Fast and ultrafast are accepted only
+table in `.agents/skills/resume-tailor/SKILL.md`. Fast and ultrafast are accepted only
 alongside the listing. The diagram below summarises the table; if they disagree, the
 table wins.
 
 ![What each resume-tailor mode accepts, stage by stage](resume-tailor-modes.svg)
 
 Step 12, the cover letter, is optional and runs only when asked. The draft is passed
-through the `humanizer` skill and shown for approval; once approved it is saved to the
-track's `Cover Letters/HTML/` from `Dexter_Fernandes_Cover_Letter_template_1.html`, or
-`_0` when the CV used template `_0`, and audited.
+through an available humaniser skill (`ste80-humanizer` in Antigravity, `humanizer` in
+Claude Code, or the built-in Banned language rules in Codex) and shown for approval; once
+approved it is saved to the track's `Cover Letters/HTML/` from
+`Dexter_Fernandes_Cover_Letter_template_1.html`, or `_0` when the CV used template `_0`,
+and audited.
 
 ## Exporting to PDF
 
