@@ -190,6 +190,7 @@ Dissertation: Radiological SLAM
 - Wrote low-latency code handling VeriFinder API requests over USB-RNDIS for dose rate and count rate, publishing both as ROS topics for real-time radiation mapping.
 - Tuned 14 RTAB-Map ICP, odometry, loop closure and memory parameters for indoor high-detail and outdoor feature-scarce scenes, using scan-to-map point-to-plane ICP and g2o.
 - Split compute between a laptop running RTAB-Map and the Husky's NVIDIA Jetson AGX Xavier, which handled wheel odometry, IMU and joystick teleoperation over wired Ethernet.
+- Used and upgraded NVIDIA JetPack on the Husky's NVIDIA Jetson AGX Xavier during MSc dissertation development.
 - Simulated 2D and 3D SLAM and waypoint navigation for the Husky in Gazebo on ROS2 Humble, building a ROS-Gazebo bridge, before running experiments on the real robot.
 - Ran 5 teleoperated field trials at Symetrica's office and warehouse, localising Cs-137 and Ba-133 sources on point cloud maps, including multiple sources and high background radiation.
 
@@ -221,7 +222,7 @@ Dissertation: Radiological SLAM
 
 **Computer vision and deep learning:** object detection, image classification, Faster R-CNN, semantic and instance segmentation (Mask R-CNN, DeepLabv3+, U-Net, SegFormer), object tracking (ByteTrack, NvDCF, NvSORT), optical flow, anomaly detection, defect detection, data augmentation, convolutional neural networks (CNNs), YOLO (v5/v8/v10/v26), RT-DETR, EfficientDet, EfficientViT, Grounding DINO, MobileSAM, Depth Anything v2, PyTorch, TensorFlow, Keras, OpenCV, scikit-image, torchvision, Pillow, NumPy, HuggingFace
 
-**Edge inference and optimisation:** TensorRT (custom plugins, dynamic batching), OpenVINO, ONNX, quantisation-aware training, post-training quantisation, FP16/INT8, structured pruning, layer fusion, latency and throughput profiling, VRAM profiling, NVIDIA NPP, Nsight Systems (nsys), Intel VTune, Intel Movidius Myriad VPU, Intel Core i7 industrial edge (VTC7252-7C4IP), NVIDIA Jetson AGX Xavier
+**Edge inference and optimisation:** TensorRT (custom plugins, dynamic batching), OpenVINO, ONNX, quantisation-aware training, post-training quantisation, FP16/INT8, structured pruning, layer fusion, latency and throughput profiling, VRAM profiling, NVIDIA NPP, Nsight Systems (nsys), Intel VTune, Intel Movidius Myriad VPU, Intel Core i7 industrial edge (VTC7252-7C4IP), NVIDIA Jetson AGX Xavier, NVIDIA JetPack
 
 **Video pipelines:** NVIDIA DeepStream 6.x/9.0, GStreamer, FFmpeg, libavcodec, RTSP, nvinfer, nvstreammux, nvtracker, nvdsosd, NvDCF, NvSORT, ByteTrack, multi-stream video analytics, multi-camera synchronisation, multi-target multi-camera (MTMC) tracking, homography calibration, ground-plane projection, union-find clustering, ISP and camera tuning (RGB and IR)
 
